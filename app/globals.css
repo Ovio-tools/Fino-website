@@ -2,20 +2,89 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    @apply font-sans text-charcoal bg-offwhite antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-serif;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  .container-site {
+    @apply max-w-site mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-padding {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+  }
+
+  @media (min-width: 1024px) {
+    .section-padding {
+      padding-top: 6rem;
+      padding-bottom: 6rem;
+    }
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-8 py-4
+           bg-forest text-offwhite font-sans font-semibold text-sm
+           uppercase tracking-wider rounded-btn
+           transition-all duration-300 ease-in-out
+           hover:bg-nearblack;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-8 py-4
+           bg-transparent border-2 border-offwhite text-offwhite font-sans font-semibold text-sm
+           uppercase tracking-wider rounded-btn
+           transition-all duration-300 ease-in-out
+           hover:bg-offwhite hover:text-forest;
+  }
+
+  .btn-secondary-dark {
+    @apply inline-flex items-center justify-center px-8 py-4
+           bg-transparent border-2 border-forest text-forest font-sans font-semibold text-sm
+           uppercase tracking-wider rounded-btn
+           transition-all duration-300 ease-in-out
+           hover:bg-forest hover:text-offwhite;
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center px-8 py-4
+           bg-gold text-nearblack font-sans font-semibold text-sm
+           uppercase tracking-wider rounded-btn
+           transition-all duration-300 ease-in-out
+           hover:brightness-110;
+  }
+
+  .eyebrow {
+    @apply text-xs uppercase tracking-widest font-medium;
+  }
+
+  /* Scroll reveal animation classes */
+  .reveal-hidden {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 600ms ease, transform 600ms ease;
+  }
+
+  .reveal-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
